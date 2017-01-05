@@ -21,3 +21,8 @@ Slice() send out the []byte one by one as output.
 # Lines(lines []string)
 Lines() send out the string one by one as output.
 
+# ReadFile(source AdapterFileSource)
+ReadFile() reads one or multiple files based on the registered file types.
+
+# Query(connectionId string, query AdapterQuery)
+Query() reads data based on the registered connection id.
