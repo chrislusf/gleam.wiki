@@ -12,7 +12,7 @@ These functions are similar to Pipe(), except that the input and output are not 
 
 ## Let us write the code
 
-### The mapper or reducer program
+### Write the Mapper Reducer program
 
 See this for the actual example. https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/mr/mr.go
 
@@ -49,16 +49,16 @@ func reducerSum(x, y interface{}) (interface{}, error) {
 
 You can write as many mapper or reducers as you want. Or you can put them into multiple programs. The mapper and reducer function interface is defined here. https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
 
-### Executing the mapper program
+### How the mapper logic is invoked?
 
 When the mapper function is registered via ```RegisterMapper("mapperName", function)```, the logic within the function can be invoked via ```./the_executable mapperName```.
 
-### Executing the reducer program
+### How the reducer logic is invoked?
 
 When the reducer function is registered via ```RegisterReducer("reducerName", function)```, the logic within the function can be invoked via ```./the_executable reducerName commaSeparatedKeyFieldIndexes```. The extra ```commaSeparatedKeyFieldIndexes``` is required to specify which fields are key fields.
 
 
-### The driver program
+### Write the Driver program
 
 The driver program mostly are the same. See https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 
