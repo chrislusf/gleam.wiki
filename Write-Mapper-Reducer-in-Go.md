@@ -47,7 +47,9 @@ func reducerSum(x, y interface{}) (interface{}, error) {
 
 ```
 
-You can write as many mapper or reducers as you want. Or you can put them into multiple programs. The mapper and reducer function interface is defined here. https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
+The mapper and reducer function interface is defined here. https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
+
+You can write as many mapper or reducers as you want. Or you can put them into multiple programs. 
 
 ### How the mapper logic is invoked?
 
