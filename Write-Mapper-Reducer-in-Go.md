@@ -71,10 +71,15 @@ The driver program mostly are the same. See https://github.com/chrislusf/gleam/b
 		Sort(flow.OrderBy(2, true)).
 		Fprintf(os.Stdout, "%s %d\n")
 ```
-To run in standalone mode, just a simple ```f.Run()``` will be enough. However, if we need to run in distributed mode, we need to tell the driver to send the map reduce program over also.
+To run in standalone mode, just a simple ```f.Run()``` will be enough.
+
+If we need to run in distributed mode, we need to tell the driver to send the map reduce program over also.
 ```
 		f.Run(
 			distributed.Option().
 				WithFile("./mr/mr"),
 		)
 ```
+
+That should be it.
+
