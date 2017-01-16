@@ -1,14 +1,14 @@
-One of the common request is to be able to write Go code for mappers and reducers. Many users like the syntax from Glow, which sends out the whole binary executable to the agents, and execute the functions via reflection.
+One of the common request is to be able to write Go code for mappers and reducers. Many users like the syntax from Glow, which sends out the whole binary executable to the agents, and executes the functions via reflection.
 
-However, it's very hard to do the same with Gleam and still maintain high performance. To write mapper or reducer in Go, we need to do it differently.
+However, it's not very performant.
 
-## How it works?
+## How Gleam works?
 
-We need to write a separate Go program which contains the logic of mappers or reducers, and send it over. Gleam will invoke it similar to Pipe(), which can invoke any commands that support Unix pipes.
+We will write a separate Go program which contains the logic of mappers or reducers, and send it to agents. Gleam will invoke it directly.
 
-So [Mapper()](https://godoc.org/github.com/chrislusf/gleam/flow#Dataset.Mapper) and [ReducerBy()](https://godoc.org/github.com/chrislusf/gleam/flow#Dataset.ReducerBy) functions are added.
+We will use [Mapper()](https://godoc.org/github.com/chrislusf/gleam/flow#Dataset.Mapper) and [ReducerBy()](https://godoc.org/github.com/chrislusf/gleam/flow#Dataset.ReducerBy) functions to invoke the Go binaries.
 
-They can invoke functions similar to Pipe(), with the difference that the input and output are not just simple tab-separated values, but data encoded to []byte. This allows flexible data types that can be used by Go code.
+These functions are similar to Pipe(), except that the input and output are not simple tab-separated values, but data encoded to []byte. This allows flexible data types that can be used by Go code.
 
 ## Let us write the code
 
@@ -47,13 +47,15 @@ func reducerSum(x, y interface{}) (interface{}, error) {
 
 ```
 
+You can write as many mapper or reducers as you want. Or you can put them into multiple programs. The mapper and reducer function interface is defined here. https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
+
 ### Executing the mapper program
 
 When the mapper function is registered via ```RegisterMapper("mapperName", function)```, the logic within the function can be invoked via ```./the_executable mapperName```.
 
 ### Executing the reducer program
 
-When the reducer function is registered via ```RegisterReducer("reducerName", function)```, the logic within the function can be invoked via ```./the_executable reducerName commaSeparatedKeyFieldIndexes```. The ```commaSeparatedKeyFieldIndexes``` is required to specify which fields are key fields.
+When the reducer function is registered via ```RegisterReducer("reducerName", function)```, the logic within the function can be invoked via ```./the_executable reducerName commaSeparatedKeyFieldIndexes```. The extra ```commaSeparatedKeyFieldIndexes``` is required to specify which fields are key fields.
 
 
 ### The driver program
