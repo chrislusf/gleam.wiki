@@ -1,5 +1,6 @@
 * Architecture
  * [[Why Gleam? | why gleam]]
+ * [[Write Mapper Reducer in Go | Write Mapper Reducer in Go]]
 
 * Setup
  * [[Installation | Installation]]
