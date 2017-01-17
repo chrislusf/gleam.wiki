@@ -1,18 +1,20 @@
 **Table of Contents**:
 
 - [Install Go](#install-go)
-- [Install LuaJit](#install-luajit)
+- [Optionally Install LuaJIT](#install-luajit)
 - [Get the project](#get-the-project)
 
 ## Install Go
 
   Follow the instructions at https://golang.org/doc/install
 
-## Install Luajit
+## Install LuaJIT
 
-### Install Luajit
+LuaJIT is optional if you are not going to use Lua scripting. But it is highly recommended. If you like Go, I think you will love Lua once you are familiar with it.
 
-Download Luajit and install.
+### Install LuaJIT
+
+Download LuaJIT and install.
 
 ```sh
   $ wget http://luajit.org/download/LuaJIT-2.0.4.tar.gz
@@ -61,5 +63,5 @@ luajit: (command line):1: module 'MessagePack' not found:
 ## Get the project
 
 ```sh
-$ go get github.com/chrislusf/gleam/distributed/gleam
+$ go get github.com/chrislusf/gleam/flow
 ```
