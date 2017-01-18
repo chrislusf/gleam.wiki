@@ -8,7 +8,7 @@ Gleam will still send the driver binary to agents, which will invoke the mapper 
 
 ## Let us write the Driver program
 
-The driver program mostly are the same. See https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
+The driver program mostly are the same. See the full working example here: https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 
 ```
 	// when the program starts or in init(), register the mappers and reducers
