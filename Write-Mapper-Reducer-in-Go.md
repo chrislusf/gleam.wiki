@@ -22,23 +22,17 @@ func main() {
 	// Init() will determine whether the driver program will execute the mapper/reducer or not.
 	gio.Init()
 
-	f := flow.New().
+	flow.New().
 		TextFile("/etc/passwd").
 		Pipe("tr 'A-Z' 'a-z'").
 		Mapper(MapperTokenizer). // invoke the registered "tokenize" mapper function.
 		Mapper(MapperAddOne).  // invoke the registered "addOne" mapper function.
 		ReducerBy(ReducerSum). // invoke the registered "sum" reducer function.
 		Sort(flow.OrderBy(2, true)).
-		Fprintf(os.Stdout, "%s %d\n")
-```
-To run in standalone mode, just a simple ```f.Run()``` will be enough.
+		Fprintf(os.Stdout, "%s %d\n").
+		Run()
 
-If we need to run in distributed mode, we need to tell the driver to send the map reduce program over also.
-```go
-		f.Run(distributed.Option().WithDriverFile())
 ```
-
-That should be it.
 
 ### Write the Mapper Reducer
 
