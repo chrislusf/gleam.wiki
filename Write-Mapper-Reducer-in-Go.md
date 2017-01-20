@@ -10,12 +10,14 @@ Gleam will still send the driver binary to agents, which will invoke the mapper 
 
 The driver program mostly are the same. See the full working example here: https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 
-```
+```go
 var (
 	MapperTokenizer = gio.RegisterMapper(tokenize)
 	MapperAddOne    = gio.RegisterMapper(addOne)
 	ReducerSum      = gio.RegisterReducer(sum)
 )
+
+func main() {
 
 	// Init() will determine whether the driver program will execute the mapper/reducer or not.
 	gio.Init()
@@ -33,7 +35,7 @@ var (
 To run in standalone mode, just a simple ```f.Run()``` will be enough.
 
 If we need to run in distributed mode, we need to tell the driver to send the map reduce program over also.
-```
+```go
 		f.Run(distributed.Option().WithDriverFile())
 ```
 
@@ -43,7 +45,7 @@ That should be it.
 
 When writing Mapper or Reducer, we do not have the luxury of strict type checking any more. It's a small cost to pay for a much higher performance.
 
-```
+```go
 
 func tokenize(row []interface{}) error {
 	if len(row) == 0 {
