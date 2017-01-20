@@ -11,20 +11,22 @@ Gleam will still send the driver binary to agents, which will invoke the mapper 
 The driver program mostly are the same. See the full working example here: https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 
 ```
-	// when the program starts or in init(), register the mappers and reducers
-	gio.RegisterMapper("tokenize", tokenize)  // the mapper reducer functions are defined later
-	gio.RegisterMapper("addOne", addOne)
-	gio.RegisterReducer("sum", sum)
+var (
+	MapperTokenizer = gio.RegisterMapper(tokenize)
+	MapperAddOne    = gio.RegisterMapper(addOne)
+	ReducerSum      = gio.RegisterReducer(sum)
+)
+
 	// Init() will determine whether the driver program will execute the mapper/reducer or not.
 	gio.Init()
 
 	f := flow.New().
 		TextFile("/etc/passwd").
 		Pipe("tr 'A-Z' 'a-z'").
-		Mapper("tokenize").       // invoke the mapper called "tokenize"
+		Mapper(MapperTokenizer). // invoke the registered "tokenize" mapper function.
 		Pipe("sort").
-		Mapper("addOne").         // invoke the mapper called "addOne"
-		ReducerBy("sum").         // invoke the reducer called "sum"
+		Mapper(MapperAddOne).  // invoke the registered "addOne" mapper function.
+		ReducerBy(ReducerSum). // invoke the registered "sum" reducer function.
 		Sort(flow.OrderBy(2, true)).
 		Fprintf(os.Stdout, "%s %d\n")
 ```
