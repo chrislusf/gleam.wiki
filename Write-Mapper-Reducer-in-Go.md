@@ -4,7 +4,7 @@ However, reflection is not very performant.
 
 ## How Gleam works?
 
-Gleam will still send the driver binary to agents, which will invoke the mapper or reducer in the binary. To do this, the Gleam driver program will need to register the mapper or reducer first.
+Gleam will still send the driver binary to agents, which will invoke the registered mapper or reducer functions in the binary.
 
 ## Let us write the Driver program
 
@@ -26,7 +26,6 @@ func main() {
 		TextFile("/etc/passwd").
 		Pipe("tr 'A-Z' 'a-z'").
 		Mapper(MapperTokenizer). // invoke the registered "tokenize" mapper function.
-		Pipe("sort").
 		Mapper(MapperAddOne).  // invoke the registered "addOne" mapper function.
 		ReducerBy(ReducerSum). // invoke the registered "sum" reducer function.
 		Sort(flow.OrderBy(2, true)).
@@ -48,27 +47,18 @@ When writing Mapper or Reducer, we do not have the luxury of strict type checkin
 ```go
 
 func tokenize(row []interface{}) error {
-	if len(row) == 0 {
-		return nil
-	}
 	line := string(row[0].([]byte))
-
-	if strings.HasPrefix(line, "#") {
-		return nil
-	}
-
-	for _, s := range strings.Split(line, ":") {
+	for _, s := range strings.FieldsFunc(line, func(r rune) bool {
+		return !('A' <= r && r <= 'Z' || 'a' <= r && r <= 'z' || '0' <= r && r <= '9')
+	}) {
 		gio.Emit(s)
 	}
-
 	return nil
 }
 
 func addOne(row []interface{}) error {
 	word := string(row[0].([]byte))
-
 	gio.Emit(word, 1)
-
 	return nil
 }
 
