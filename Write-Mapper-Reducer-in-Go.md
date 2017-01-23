@@ -68,7 +68,7 @@ func sum(x, y interface{}) (interface{}, error) {
 
 ```
 
-## Mapper Reducer Common Problems
+## Mapper Reducer Common Mishaps
 
 ### Forget to add gio.Init() ?
 
