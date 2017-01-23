@@ -36,7 +36,13 @@ func main() {
 
 ### Write the Mapper Reducer
 
-When writing Mapper or Reducer, we do not have the luxury of strict type checking any more. It's a small cost to pay for a much higher performance.
+Here are the interface to define mapper and reducer. See https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
+
+```go
+type Mapper func([]interface{}) error
+type Reducer func(x, y interface{}) (interface{}, error)
+```
+We are using interface{} here, without the luxury of strict type checking any more. It's a small cost to pay for a much higher performance.
 
 ```go
 
@@ -62,4 +68,15 @@ func sum(x, y interface{}) (interface{}, error) {
 
 ```
 
-The mapper and reducer function interface is defined here. https://godoc.org/github.com/chrislusf/gleam/gio#Mapper
+## Mapper Reducer Common Problems
+
+### Forget to add gio.Init() ?
+
+Without it, it may get into a fork loop.
+
+### Why my string object is becoming []byte?
+
+It's because LuaJIT only knows []byte. This is trying to be compatible with LuaJIT.
+
+
+
