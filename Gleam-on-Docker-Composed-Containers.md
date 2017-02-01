@@ -1,0 +1,48 @@
+To run Gleam on docker containers is easy.
+
+# Create the docker containers
+After creating docker file for Gleam, we can compose a docker cluster this way. It has one gleam master and 3 gleam agents.
+
+```yaml
+version: '2'
+
+services:
+  master:
+    image: chrislusf/gleam
+    command: "master"
+  agent_1:
+    image: chrislusf/gleam
+    command: 'agent --memory=3000 --master=master:45326'
+    depends_on: 
+     - master
+  agent_2:
+    image: chrislusf/gleam
+    command: 'agent --memory=3000 --master=master:45326'
+    depends_on: 
+     - master
+  agent_3:
+    image: chrislusf/gleam
+    command: 'agent --memory=3000 --master=master:45326'
+    depends_on: 
+     - master
+```
+We are not exposing any port externally. Since the computation will all happen within the cluster.
+
+Each agent is allocated 3000MB memory, and connected to master via the host name "master".
+
+Starting the containers is fast. It took about 2~8 seconds from "docker-compose up" to see the agents all connected to the master. The time variation seems caused by docker network itself.
+
+# Run driver program
+
+To run in the docker cluster, we need to adjust the code to connect to the master.
+```go
+f.Run(distributed.Option().SetMaster("master:45326"))
+```
+
+Here are the commands to run in docker. Here is the related section for "examples/word_count_in_go/Makefile"
+```sh
+	GOOS=linux go build
+	docker cp ./word_count_in_go docker_master_1:.
+	# somehow the equal sign is required in "-onDocker=true"
+	docker exec docker_master_1 ./word_count_in_go -onDocker=true
+```
