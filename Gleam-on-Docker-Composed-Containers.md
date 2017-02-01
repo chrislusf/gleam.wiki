@@ -35,7 +35,7 @@ ENTRYPOINT ["/entrypoint.sh"]
 Since we build the image from alpine, the "chrislusf/gleam" image size is only 36.9 MB.
 
 ## Compose the containers
-After creating docker file for Gleam, we can compose a docker cluster this way. It has one gleam master and 3 gleam agents.
+After creating docker file for Gleam, we can compose a docker cluster. It has one gleam master and 3 gleam agents.
 
 ```yaml
 version: '2'
