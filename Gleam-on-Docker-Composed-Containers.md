@@ -92,6 +92,7 @@ agent_1_1  | 2017/02/01 06:18:25 Heartbeat to master:45326
 # Run driver program
 
 To run in the docker cluster, we need to adjust the code to connect to the master.
+The source code is https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 ```go
 f.Run(distributed.Option().SetMaster("master:45326"))
 ```
