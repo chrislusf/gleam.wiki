@@ -67,7 +67,7 @@ Each agent is allocated 3000MB memory, and connected to master via the host name
 Starting the containers is fast. It took about 2~8 seconds from "docker-compose up" to see the agents all connected to the master. The time variation seems caused by docker network itself.
 
 ```sh
-chris:docker chris$ date ; docker-compose up
+chris$ date ; docker-compose up
 Tue Jan 31 22:18:23 PST 2017
 Starting docker_master_1
 Starting docker_agent_1_1
