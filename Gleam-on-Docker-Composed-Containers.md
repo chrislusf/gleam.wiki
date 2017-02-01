@@ -66,6 +66,29 @@ Each agent is allocated 3000MB memory, and connected to master via the host name
 
 Starting the containers is fast. It took about 2~8 seconds from "docker-compose up" to see the agents all connected to the master. The time variation seems caused by docker network itself.
 
+```sh
+chris:docker chris$ date ; docker-compose up
+Tue Jan 31 22:18:23 PST 2017
+Starting docker_master_1
+Starting docker_agent_1_1
+Starting docker_agent_3_1
+Starting docker_agent_2_1
+Attaching to docker_master_1, docker_agent_1_1, docker_agent_2_1, docker_agent_3_1
+agent_2_1  | starting in /data
+master_1   | master listening on :45326
+master_1   | 2017/02/01 06:18:25 added agent: data_center:"defaultDataCenter" rack:"defaultRack" server:"172.18.0.3" port:45327
+agent_2_1  | AgentServer starts on 172.18.0.4:45327
+agent_2_1  | 2017/02/01 06:18:25 Heartbeat to master:45326
+agent_1_1  | starting in /data
+agent_3_1  | starting in /data
+master_1   | 2017/02/01 06:18:25 added agent: data_center:"defaultDataCenter" rack:"defaultRack" server:"172.18.0.4" port:45327
+agent_3_1  | AgentServer starts on 172.18.0.5:45327
+agent_3_1  | 2017/02/01 06:18:25 Heartbeat to master:45326
+agent_1_1  | AgentServer starts on 172.18.0.3:45327
+master_1   | 2017/02/01 06:18:25 added agent: data_center:"defaultDataCenter" rack:"defaultRack" server:"172.18.0.5" port:45327
+agent_1_1  | 2017/02/01 06:18:25 Heartbeat to master:45326
+```
+
 # Run driver program
 
 To run in the docker cluster, we need to adjust the code to connect to the master.
