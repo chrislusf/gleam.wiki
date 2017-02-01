@@ -46,3 +46,8 @@ Here are the commands to run in docker. Here is the related section for "example
 	# somehow the equal sign is required in "-onDocker=true"
 	docker exec docker_master_1 ./word_count_in_go -onDocker=true
 ```
+Because the binary should run on docker's linux instance, it has to be compiled to GOOS=linux.
+
+Then we copy the file into one docker instance. Here I choose "docker_master_1", but it can be any one of the containers.
+
+With the single binary file, we can start to execute it in distributed mode.
