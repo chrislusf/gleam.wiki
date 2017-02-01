@@ -5,7 +5,7 @@
 * Setup
  * [[Installation | Installation]]
  * [[Gleam Cluster Setup | Gleam Cluster Setup]]
- * [[Gleam on Docker Composed Containers | Gleam on Docker Compose]]
+ * [[Gleam on Docker Composed Containers | Gleam on Docker Composed Containers]]
 
 * Gleam APIs
  * [[Source() Listen() TextFile() Channel() Strings() Bytes() Ints() | Source ]]
