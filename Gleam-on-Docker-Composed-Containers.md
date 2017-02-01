@@ -62,7 +62,7 @@ services:
 ```
 We are not exposing any port externally. Since the computation will all happen within the cluster.
 
-Each agent is allocated 3000MB memory, and connected to master via the host name "master".
+Each agent is allocated 3000 MB memory, and connected to master via the host name "master".
 
 Starting the containers is fast. It took about 2~8 seconds from "docker-compose up" to see the agents all connected to the master. The time variation seems caused by docker network itself.
 
@@ -91,13 +91,13 @@ agent_1_1  | 2017/02/01 06:18:25 Heartbeat to master:45326
 
 # Run driver program
 
-To run in the docker cluster, we need to adjust the code to connect to the master.
-The source code is https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
+To run in the docker cluster, we need to connect to Gleam master via hostname "master".
 ```go
 f.Run(distributed.Option().SetMaster("master:45326"))
 ```
+The source code is https://github.com/chrislusf/gleam/blob/master/examples/word_count_in_go/word_count_in_go.go
 
-Here are the commands to run in docker. Here is the related section for "examples/word_count_in_go/Makefile"
+Here are the commands to run in docker, taken from the related section of "examples/word_count_in_go/Makefile"
 ```sh
 	GOOS=linux go build
 	docker cp ./word_count_in_go docker_master_1:.
