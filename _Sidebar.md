@@ -8,14 +8,14 @@
  * [[Gleam on Docker Composed Containers | Gleam on Docker Composed Containers]]
 
 * Gleam APIs
- * [[Source() Listen() TextFile() Channel() Strings() Bytes() Ints() | Source ]]
- * [[Pipe() and PipeArgs() | Pipe-And-PipeArgs]]
- * [[Partition() | Partition ]]
- * [[Map() ForEach() FlatMap() Filter() Select() | Map]]
- * [[Reduce() ReduceBy()| Reduce]]
- * [[Sort() SortBy() | Sort]]
- * [[Join() CoGroup() GroupBy()| Join-And-CoGroup]]
- * [[Output() Fprintf() | Output]]
+ * [[ Source Source ]]
+ * [[Pipe | Pipe-And-PipeArgs]]
+ * [[Partition| Partition ]]
+ * [[Map/ForEach()/FlatMap/Filter/Select | Map]]
+ * [[Reduce/ReduceBy| Reduce]]
+ * [[Sort/SortBy | Sort]]
+ * [[Join/CoGroup/GroupBy| Join-And-CoGroup]]
+ * [[Output/Fprintf | Output]]
 
 * Data Sources
  * [[CSV File | CSV]]
