@@ -15,7 +15,7 @@
   * [[Join/CoGroup/GroupBy| Join-And-CoGroup]]
   * [[Output/Fprintf | Output]]
 * Data Sources
-  * [[CSV File | CSV]]
+  * [[Add New Source]]
 * Examples
   * [[Joined Word Count | Joined-Word-Count]]
   * [[Join CSV Files | Join CSV Files]]
