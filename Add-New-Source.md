@@ -29,6 +29,10 @@ It should be obvious that since `CassandraShardInfo` objects are sent to remote 
 
 With this simple `Sourcer` interface, an actual data source can be implemented in pure Go in any way you want, without any other interfaces.
 
+### Note
+
+Gleam Agent runs agnostic to the data sources. So no need to rebuild or restart agent at all. 
+
 ### What I chose not to do
 
 1. The `MapperReadShard` is a pure Go function. Before the change, this was done via an "instruction" that `gleam agent` must know how to execute. So adding a new data source would require re-compiling and re-installing `gleam agent`! By moving to a pure go function, new data source can be added directly to the driver program. `gleam agent` only treat the data source as one common mapper task in Go.
