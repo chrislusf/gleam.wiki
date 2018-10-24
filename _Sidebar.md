@@ -7,4 +7,5 @@
   * [[Gleam on Docker Composed Containers | Gleam on Docker Composed Containers]]
 * Gleam APIs
 * Data Sources
+  * [[Read from HDFS Local S3]]
   * [[Add New Source]]
